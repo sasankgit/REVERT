@@ -1,0 +1,9 @@
+opencv-python
+mediapipe
+pyautogui
+numpy
+speechrecognition
+pyaudio
+pyttsx3
+subprocess32
+ollama
