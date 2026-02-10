@@ -9,7 +9,6 @@ from overlay import start_overlay
 
 start_overlay()
 
-
 while True:
     cmd = listen()
     action = route(cmd)
@@ -18,25 +17,33 @@ while True:
         speak("Start command confirmed. Voice commands are now active.")
 
     elif action == "GESTURE_ON":
-        speak("Air touch activated")
+        speak("Air touch activated.")
         start_gesture_control()
 
     elif action == "RUN_SITE":
-        speak("Running your website")
+        speak("Running your website.")
         run_website()
 
     elif action == "OPEN_IMAGES":
-        speak("Opening images folder")
+        speak("Opening images folder.")
         open_images_folder()
 
     elif action == "GEMINI_SEARCH":
-        speak("Searching best image")
+        speak("Searching for the best image.")
         img = gemini_find_best_image()
-        speak(f"Best image found {img}")
+        if img:
+            speak(f"I recommend {img}")
+        else:
+            speak("I could not find a suitable image.")
 
     elif action == "CHANGE_BG":
-        speak("Changing background image")
+        speak("Changing the background image.")
+        # Ensure 'wave.svg' exists in your path
         change_background("src/App.css", "wave.svg")
 
     elif action == "OPEN_SITE":
+        speak("Opening your website.")
         open_site()
+
+    else:
+        speak("Command not recognized.")

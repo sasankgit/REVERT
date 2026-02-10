@@ -1,5 +1,5 @@
 def route(cmd):
-    if "revert start" in cmd:
+    if "start" in cmd:
         return "START"
 
     if "start the air touch" in cmd:
