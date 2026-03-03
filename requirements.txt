@@ -7,3 +7,4 @@ pyaudio
 pyttsx3
 subprocess32
 ollama
+customtkinter
